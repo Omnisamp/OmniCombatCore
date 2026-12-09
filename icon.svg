@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="64" fill="#2A1215"/>
+  <rect x="104" y="356" width="304" height="12" rx="6" fill="#EF4444"/>
+  <rect x="168" y="382" width="176" height="8" rx="4" fill="#EF4444"/>
+  <text x="256" y="284" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="196" font-weight="700" fill="#FEF2F2">CC</text>
+  <text x="256" y="426" text-anchor="middle" font-family="Liberation Sans, Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="4" fill="#EF4444">COMBAT</text>
+</svg>
