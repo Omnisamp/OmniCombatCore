@@ -1,0 +1,34 @@
+name: OmniCombatCore
+version: ${version}
+main: com.salyvn.omnicombatcore.OmniCombatCorePlugin
+bootstrapper: com.salyvn.omnicombatcore.OmniCombatCoreBootstrap
+api-version: "1.21"
+author: SalyVn
+description: Modular Paper and Folia tactical combat engine uniting elemental affinities, combat stances, combo momentum, stacking hex curses, combat power scoring, and killstreak milestones.
+folia-supported: true
+
+dependencies:
+  server:
+    MMOItems:
+      load: BEFORE
+      required: false
+    MythicLib:
+      load: BEFORE
+      required: false
+    MythicMobs:
+      load: BEFORE
+      required: false
+    Vault:
+      load: BEFORE
+      required: false
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+
+permissions:
+  omnicombatcore.use:
+    description: Open the Tactical Combat Hub and switch affinities or combat stances
+    default: true
+  omnicombatcore.admin:
+    description: Manage OmniCombatCore modules, grant cleanse draughts, set streaks, and reload
+    default: op

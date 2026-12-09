@@ -1,0 +1,336 @@
+modules:
+  affinity: true
+  stances: true
+  momentum: true
+  hex-curses: true
+  combat-power: true
+  killstreak: true
+
+update-checker:
+  enabled: true
+  notify-ops-on-join: true
+  modrinth-slug: "omnicombatcore"
+  spigot-resource-id: 0
+
+affinity:
+  default-element: "NEUTRAL"
+  strong-multiplier: 1.25
+  weak-multiplier: 0.80
+  elements:
+    FIRE:
+      display-name: "Fire"
+      color: "&c"
+      icon: "BLAZE_POWDER"
+      particle: "FLAME"
+      strong-against: "AIR"
+      weak-against: "WATER"
+    WATER:
+      display-name: "Water"
+      color: "&9"
+      icon: "HEART_OF_THE_SEA"
+      particle: "SPLASH"
+      strong-against: "FIRE"
+      weak-against: "EARTH"
+    EARTH:
+      display-name: "Earth"
+      color: "&2"
+      icon: "MOSS_BLOCK"
+      particle: "HAPPY_VILLAGER"
+      strong-against: "WATER"
+      weak-against: "AIR"
+    AIR:
+      display-name: "Air"
+      color: "&b"
+      icon: "FEATHER"
+      particle: "CLOUD"
+      strong-against: "EARTH"
+      weak-against: "FIRE"
+    NEUTRAL:
+      display-name: "Neutral"
+      color: "&7"
+      icon: "IRON_INGOT"
+      particle: "CRIT"
+      strong-against: ""
+      weak-against: ""
+
+stances:
+  default-stance: "BALANCED"
+  swap-cooldown-seconds: 8
+  swap-sound: "item.armor.equip_iron"
+  definitions:
+    BERSERKER:
+      display-name: "Berserker"
+      color: "&c"
+      icon: "NETHERITE_AXE"
+      description: "+2.5 Attack Damage, +0.015 Move Speed, -10% Damage Reduction"
+      attack-damage: 2.5
+      move-speed: 0.015
+      damage-reduction: -0.10
+      knockback-resistance: 0.0
+    GUARDIAN:
+      display-name: "Guardian"
+      color: "&9"
+      icon: "SHIELD"
+      description: "+22% Damage Reduction, +0.35 Knockback Resist, -0.01 Move Speed"
+      attack-damage: -0.5
+      move-speed: -0.01
+      damage-reduction: 0.22
+      knockback-resistance: 0.35
+    TEMPEST:
+      display-name: "Tempest"
+      color: "&b"
+      icon: "DIAMOND_BOOTS"
+      description: "+0.035 Move Speed, +1.0 Attack Damage, +5% Damage Reduction"
+      attack-damage: 1.0
+      move-speed: 0.035
+      damage-reduction: 0.05
+      knockback-resistance: 0.0
+    BALANCED:
+      display-name: "Balanced"
+      color: "&a"
+      icon: "IRON_SWORD"
+      description: "+0.5 Attack Damage, +5% Damage Reduction, +0.10 Knockback Resist"
+      attack-damage: 0.5
+      move-speed: 0.0
+      damage-reduction: 0.05
+      knockback-resistance: 0.10
+
+momentum:
+  max-points: 100
+  gain-per-hit: 14
+  loss-on-damage: 15
+  decay-per-second: 6
+  idle-delay-seconds: 4
+  tick-interval-ticks: 20
+  actionbar-enabled: true
+  actionbar-format: "&8[&6%affinity% &8| &e%stance%&8] &fMomentum: &b%points%/%max% &7(Tier %tier%) &8| &aCP: %cp%"
+  tiers:
+    "1": { min-points: 20, damage-bonus: 0.05, speed-bonus: 0.005 }
+    "2": { min-points: 40, damage-bonus: 0.10, speed-bonus: 0.010 }
+    "3": { min-points: 60, damage-bonus: 0.16, speed-bonus: 0.016 }
+    "4": { min-points: 80, damage-bonus: 0.22, speed-bonus: 0.022 }
+    "5": { min-points: 95, damage-bonus: 0.30, speed-bonus: 0.030 }
+
+hex-curses:
+  max-stacks: 5
+  duration-seconds: 6
+  apply-chance: 0.30
+  tick-interval-ticks: 20
+  bleed-damage-per-stack: 0.8
+  weaken-reduction-per-stack: 0.06
+  mark-bonus-per-stack: 0.08
+  cleanse-sound: "entity.generic.drink"
+  cleanse-draught:
+    material: "MILK_BUCKET"
+    name: "&bCleanse Draught"
+    lore:
+      - "&7Right-click to purge all active"
+      - "&7Bleed, Weaken, and Mark curses."
+
+combat-power:
+  weights:
+    armor-point: 18.0
+    toughness-point: 22.0
+    attack-damage-point: 28.0
+    enchant-level: 14.0
+    star-level-bonus: 35.0
+    health-point: 12.0
+
+killstreak:
+  anti-farm-cooldown-seconds: 60
+  reset-on-death: true
+  broadcast-milestones: true
+  milestones:
+    "3":
+      title: "Blooded"
+      money: 100.0
+      broadcast: "&6%player% &7is on a &e3-kill streak &8(Blooded)&7."
+      commands: []
+    "5":
+      title: "Relentless"
+      money: 250.0
+      broadcast: "&6%player% &7reached a &c5-kill streak &8(Relentless)&7."
+      commands: []
+    "10":
+      title: "Warlord"
+      money: 600.0
+      broadcast: "&6%player% &7reached a &410-kill streak &8(Warlord)&7."
+      commands: []
+    "15":
+      title: "Unbroken"
+      money: 1200.0
+      broadcast: "&6%player% &7reached a &515-kill streak &8(Unbroken)&7."
+      commands: []
+
+gui:
+  filler-material: "GRAY_STAINED_GLASS_PANE"
+  accent-material: "BLACK_STAINED_GLASS_PANE"
+  state-enabled: "&aENABLED"
+  state-disabled: "&cDISABLED"
+  hub:
+    title: "&8OmniCombatCore - Tactical Hub"
+    size: 27
+    buttons:
+      affinity:
+        slot: 10
+        material: "BLAZE_POWDER"
+        name: "&6Elemental Affinity"
+        lore:
+          - "&7Current: %affinity%"
+          - "&7Choose Fire, Water, Earth, Air, or Neutral."
+          - "&8Status: %state%"
+      stance:
+        slot: 12
+        material: "SHIELD"
+        name: "&eCombat Stance"
+        lore:
+          - "&7Current: %stance%"
+          - "&7Swap between Berserker, Guardian, Tempest, Balanced."
+          - "&8Status: %state%"
+      momentum-hex:
+        slot: 14
+        material: "WITHER_SKELETON_SKULL"
+        name: "&bMomentum and Hex Curses"
+        lore:
+          - "&7Momentum: &f%momentum%/%max% &7(Tier %tier%)"
+          - "&7Active Hexes: &c%hexes%"
+          - "&8Momentum: %momentum_state% &7| &8Hex: %hex_state%"
+      profile:
+        slot: 16
+        material: "NETHER_STAR"
+        name: "&aCombat Power and Killstreak"
+        lore:
+          - "&7Combat Power: &a%cp%"
+          - "&7Streak: &e%streak% &7(Best: &f%best%&7)"
+          - "&8CP: %cp_state% &7| &8Streak: %streak_state%"
+      admin-shortcut:
+        slot: 26
+        material: "COMPARATOR"
+        name: "&cAdmin Control Panel"
+        lore:
+          - "&7Toggle combat modules, grant draughts,"
+          - "&7set test streaks, and reload."
+      close:
+        slot: 18
+        material: "BARRIER"
+        name: "&cClose"
+        lore:
+          - "&7Close this menu."
+  affinity-menu:
+    title: "&8Select Elemental Affinity"
+    size: 27
+    element-slots: [10, 11, 13, 15, 16]
+    back-slot: 22
+    back-material: "ARROW"
+    back-name: "&7Back to Tactical Hub"
+  stance-menu:
+    title: "&8Select Combat Stance"
+    size: 27
+    stance-slots: [10, 12, 14, 16]
+    back-slot: 22
+    back-material: "ARROW"
+    back-name: "&7Back to Tactical Hub"
+  inspector-menu:
+    title: "&8Momentum and Hex Inspector"
+    size: 27
+    momentum-slot: 11
+    hex-slot: 15
+    back-slot: 22
+    momentum-material: "FIRE_CHARGE"
+    hex-material: "DRAGON_BREATH"
+    back-material: "ARROW"
+    back-name: "&7Back to Tactical Hub"
+  profile-menu:
+    title: "&8Combat Power and Killstreak"
+    size: 27
+    cp-slot: 11
+    streak-slot: 15
+    back-slot: 22
+    cp-material: "GOLDEN_SWORD"
+    streak-material: "EXPERIENCE_BOTTLE"
+    back-material: "ARROW"
+    back-name: "&7Back to Tactical Hub"
+  admin:
+    title: "&8OmniCombatCore - Admin Panel"
+    size: 36
+    modules:
+      affinity:
+        slot: 10
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&6Module: Elemental Affinity"
+        lore: ["&7Status: %state%", "&eClick to toggle."]
+      stances:
+        slot: 11
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&eModule: Combat Stances"
+        lore: ["&7Status: %state%", "&eClick to toggle."]
+      momentum:
+        slot: 12
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&bModule: Combo Momentum"
+        lore: ["&7Status: %state%", "&eClick to toggle."]
+      hex-curses:
+        slot: 14
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&5Module: Hex Curses"
+        lore: ["&7Status: %state%", "&eClick to toggle."]
+      combat-power:
+        slot: 15
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&aModule: Combat Power"
+        lore: ["&7Status: %state%", "&eClick to toggle."]
+      killstreak:
+        slot: 16
+        enabled-material: "LIME_DYE"
+        disabled-material: "GRAY_DYE"
+        name: "&cModule: Killstreak"
+        lore: ["&7Status: %state%", "&eClick to toggle."]
+    give-draught:
+      slot: 20
+      material: "MILK_BUCKET"
+      name: "&bGive Cleanse Draught"
+      lore: ["&7Grants a Cleanse Draught to clear hexes."]
+    test-streak:
+      slot: 22
+      material: "REDSTONE"
+      name: "&cSet Test Streak (+5)"
+      lore: ["&7Sets your current killstreak to 5."]
+    reload:
+      slot: 24
+      material: "LIME_CONCRETE"
+      name: "&aReload Configuration"
+      lore: ["&7Reloads config.yml and refreshes attributes."]
+    back:
+      slot: 31
+      material: "ARROW"
+      name: "&7Back to Tactical Hub"
+      lore: ["&7Return to player combat hub."]
+
+messages:
+  prefix: "&8[&cOmniCombatCore&8] &r"
+  player-only: "&cOnly players can run this command."
+  no-permission: "&cYou do not have permission for that action."
+  player-offline: "&cPlayer &e%player% &cis not online."
+  reloaded: "&aConfiguration reloaded."
+  module-disabled: "&cModule &e%module% &cis currently disabled."
+  module-toggled: "&7Module &f%module% &7is now %state%&7."
+  unknown-module: "&cUnknown module: &e%module%&c."
+  unknown-affinity: "&cUnknown affinity: &e%affinity%&c."
+  unknown-stance: "&cUnknown stance: &e%stance%&c."
+  affinity-set: "&aElemental affinity set to %color%%affinity%&a."
+  stance-set: "&aCombat stance switched to %color%%stance%&a."
+  stance-cooldown: "&eStance swap is on cooldown for &f%seconds%s&e."
+  hex-cleansed: "&bPurged &f%count% &bactive hex curse(s)."
+  hex-none: "&7You have no active hex curses to cleanse."
+  cp-report: "&7Combat Power for &f%player%&7: &a%cp% &8(Armor: %armor%, Weapon: %weapon%, Enchants: %enchants%, Health: %health%)"
+  streak-report: "&7Killstreak for &f%player%&7: &e%current% &7(Best: &f%best%&7)"
+  streak-set: "&aSet killstreak for &f%player% &ato &e%count%&a."
+  streak-ended: "&cYour killstreak of &e%count% &cwas ended."
+  draught-given: "&aGranted a Cleanse Draught."
+  version-info: "&7Running &fOmniCombatCore v%current% &7(Latest: &e%latest%&7)."
+  update-available: "&eA new OmniCombatCore update is available: &f%latest% &7(current: %current%)."
